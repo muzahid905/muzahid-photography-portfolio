@@ -23,6 +23,37 @@ const LINKEDIN = "https://www.linkedin.com/in/muzahid905";
 const WHATSAPP = "https://wa.me/8801788069388";
 const EMAIL = "abusalehmuzahid75@gmail.com";
 
+// Booking email notification: every Book Me submit also emails the full
+// details to Muzahid via FormSubmit's free AJAX endpoint, so a booking is
+// never lost even if the visitor doesn't send the WhatsApp message.
+// (One-time: FormSubmit sends Muzahid an activation email to confirm.)
+function sendBookingEmail(b: {
+  name: string; contact: string; eventType: string;
+  eventDate: string; location: string; details: string;
+}) {
+  try {
+    void fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `New booking request: ${b.eventType} — ${b.name}`,
+        _template: "table",
+        Name: b.name,
+        "Phone / WhatsApp": b.contact,
+        "Shoot type": b.eventType,
+        "Event date": b.eventDate || "Not set",
+        Location: b.location || "Not set",
+        Details: b.details || "-",
+        Source: "Muzahid Photography Portfolio — Book Me form",
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch { /* email is a backup channel; never block the booking */ }
+}
+
+const MUST_WHATSAPP =
+  "Booking confirm korte WhatsApp message ta MUST send korte hobe — submit korar por WhatsApp khulbe, sekhane Send press na korle booking confirm hobe na. To confirm your booking, you must send the WhatsApp message.";
+
 const SOCIALS: Array<{ platform: Platform; label: string; value: string; href: string }> = [
   { platform: "facebook", label: "Facebook", value: "facebook.com/muzahid905", href: FB_PROFILE },
   { platform: "telegram", label: "Telegram", value: "@muzahid905", href: TELEGRAM },
@@ -1151,6 +1182,10 @@ function BookMe({
       `My number: ${contact.trim()}`,
       details.trim() ? `Details: ${details.trim()}` : "",
     ].filter(Boolean);
+    sendBookingEmail({
+      name: name.trim(), contact: contact.trim(), eventType,
+      eventDate, location: location.trim(), details: details.trim(),
+    });
     window.open(`${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noreferrer");
     setDone(true);
   };
@@ -1175,8 +1210,13 @@ function BookMe({
               <p className="mt-2 leading-7 text-[var(--dim)]">
                 Your booking request for <strong className="text-[var(--text)]">{eventType}</strong>
                 {eventDate ? <> on <strong className="text-[var(--text)]">{eventDate}</strong></> : null} is
-                ready in WhatsApp — just press send there, and Muzahid will reply to you at <strong className="text-[var(--text)]">{contact}</strong> soon.
+                ready in WhatsApp, and the details have also been emailed to Muzahid — so your booking won't be lost.
+                Muzahid will reply to you at <strong className="text-[var(--text)]">{contact}</strong> soon.
               </p>
+              <p role="alert" className="mt-4 rounded-lg border border-[#f59e0b] bg-[rgba(245,158,11,0.12)] px-4 py-3 font-semibold leading-7 text-[#fcd34d]">
+                ⚠ Last step — MUST: WhatsApp e message ta <strong>Send</strong> press korun. Send na korle booking confirm hobe na. To confirm your booking, you must send the WhatsApp message.
+              </p>
+
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={`${WHATSAPP}?text=${waText}`}
@@ -1185,7 +1225,7 @@ function BookMe({
                   className="btn-pop inline-flex items-center gap-2.5 rounded-xl bg-[#22c55e] px-5 py-3 font-bold text-[#04150a]"
                 >
                   <BrandIcon platform="whatsapp" size={24} />
-                  Open WhatsApp again →
+                  Send on WhatsApp to Confirm →
                 </a>
                 <button
                   type="button"
@@ -1300,6 +1340,9 @@ function BookMe({
                   {error}
                 </p>
               )}
+              <p role="note" className="mt-4 rounded-lg border border-[#f59e0b] bg-[rgba(245,158,11,0.1)] px-4 py-3 text-sm font-semibold leading-6 text-[#fcd34d]">
+                ⚠ {MUST_WHATSAPP}
+              </p>
               <button
                 type="submit"
                 className="btn-pop mt-5 w-full rounded-xl bg-[var(--accent)] px-6 py-3.5 font-black text-[var(--on-accent)] shadow-[0_10px_30px_rgba(34,211,238,0.35)] sm:w-auto"
@@ -1307,7 +1350,7 @@ function BookMe({
                 Send Booking Request on WhatsApp →
               </button>
               <p className="mono mt-3 text-[11px] text-[var(--dim)]">
-                {"// opens WhatsApp with your booking details ready to send"}
+                {"// booking details are emailed to Muzahid instantly + WhatsApp opens ready to send"}
               </p>
             </form>
           )}
