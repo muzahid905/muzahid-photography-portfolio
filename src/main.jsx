@@ -26,6 +26,9 @@ function App(){
   const [form,setForm]=useState({name:'',phone:'',eventType:'Event/Seminar',date:'',location:'',details:''})
   const [sent,setSent]=useState(false)
   const list=useMemo(()=>cat==='All'?photos:photos.filter(p=>p.cat===cat),[cat])
+  const [cols,setCols]=useState(()=>typeof window==='undefined'?3:window.innerWidth<700?2:window.innerWidth<1150?3:4)
+  useEffect(()=>{const f=()=>setCols(window.innerWidth<700?2:window.innerWidth<1150?3:4);window.addEventListener('resize',f);f();return()=>window.removeEventListener('resize',f)},[])
+  const columns=useMemo(()=>{const c=Array.from({length:cols},()=>[]);list.forEach((p,i)=>c[i%cols].push({p,i}));return c},[list,cols])
   useEffect(()=>{const k=e=>{if(lb===null)return;if(e.key==='Escape')setLb(null);if(e.key==='ArrowRight')setLb((lb+1)%list.length);if(e.key==='ArrowLeft')setLb((lb-1+list.length)%list.length)};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[lb,list])
   const book=async e=>{e.preventDefault()
     fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)}).catch(()=>{})
@@ -51,9 +54,9 @@ function App(){
 > location: "DIU, Savar, Dhaka"
 > status: open_for_shoots+edits
 $ ./book_me --now`}</pre></div>
-        <div className="stats"><div><strong><Counter to={100} suffix="+"/></strong><span>Programmes Covered</span></div>
-        <div><strong><Counter to={2} suffix="+"/></strong><span>Years Experience</span></div>
-        <div><strong>{photos.length}</strong><span>Frames Shown</span></div></div>
+        <div className="stats"><div><strong><Counter to={100} suffix="+"/></strong><span className="statLabel">Programmes Covered</span></div>
+        <div><strong><Counter to={2} suffix="+"/></strong><span className="statLabel">Years Experience</span></div>
+        <div><strong>{photos.length}</strong><span className="statLabel">Frames Shown</span></div></div>
         <div className="cta"><a className="btn big" href="#book">Book a Shoot</a><a className="btn ghost" href="#work">See My Work ↓</a></div>
       </div>
       <figure className="heroPhoto"><img src="/photos/hero.jpg" alt="Muzahid holding his camera, code reflection in the lens"/>
@@ -65,8 +68,8 @@ $ ./book_me --now`}</pre></div>
 
     <section id="work"><p className="mono cyan">01. // SELECTED_WORK</p><h2>Selected Work</h2>
       <div className="filters">{CATS.map(c=><button key={c} className={cat===c?'on':''} onClick={()=>setCat(c)}>{c} <b>{c==='All'?photos.length:photos.filter(p=>p.cat===c).length}</b></button>)}</div>
-      <div className="grid">{list.map((p,i)=>{const wide=p.w/p.h>=1.15;return <figure key={p.src} className={wide?'wide':''} onClick={()=>setLb(i)}>
-        <img loading="lazy" src={p.src} alt={p.title}/><figcaption><span>{p.cat.toUpperCase()}</span><strong>{p.title}</strong></figcaption></figure>})}</div>
+      <div className="grid">{columns.map((col,ci)=><div className="gridCol" key={ci}>{col.map(({p,i})=>{const wide=p.w/p.h>=1.15;return <figure key={p.src} className={wide?'wide':''} onClick={()=>setLb(i)}>
+        <img loading="lazy" src={p.src} alt={p.title} width={p.w} height={p.h}/><figcaption><span>{p.cat.toUpperCase()}</span><strong>{p.title}</strong></figcaption></figure>})}</div>)}</div>
     </section>
 
     <section id="editing"><p className="mono cyan">02. // EDITING_&_COLOR_GRADING</p><h2>I Don't Just Shoot. I Edit Too.</h2>
@@ -134,7 +137,9 @@ $ ./book_me --now`}</pre></div>
     <footer><span className="mono">// shot &amp; color graded by Muzahid · Canon EOS 250D · DIU, Savar, Dhaka</span><span>© {new Date().getFullYear()} Muzahid</span></footer>
     <a className="floatWa" href="https://wa.me/8801788069388" target="_blank" rel="noreferrer" aria-label="WhatsApp">✆</a>
 
-    {lb!==null&&<div className="lightbox" onClick={()=>setLb(null)}>
+    {lb!==null&&<div className="lightbox" onClick={()=>setLb(null)}
+      onTouchStart={e=>{window._tx=e.touches[0].clientX}}
+      onTouchEnd={e=>{const d=e.changedTouches[0].clientX-(window._tx||0);if(Math.abs(d)>45)setLb(d<0?(lb+1)%list.length:(lb-1+list.length)%list.length)}}>
       <button className="x">✕</button><span className="count">{lb+1} / {list.length} · <b>{list[lb].cat.toUpperCase()}</b></span>
       <img src={list[lb].src} alt={list[lb].title} onClick={e=>e.stopPropagation()}/>
       <button className="nav prev" onClick={e=>{e.stopPropagation();setLb((lb-1+list.length)%list.length)}}>‹</button>
