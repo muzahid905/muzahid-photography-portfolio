@@ -277,9 +277,56 @@ function Hero({ onBook, onWork }: { onBook: () => void; onWork: () => void }) {
         <p>{"}"}</p>
         <p><span className="text-[#f472b6]">return</span> moments;</p>
       </div>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 sm:px-8 md:pt-16 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="fade-up">
-          <div className="mono mb-7 max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[rgba(8,14,19,0.92)] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+      <div className="mx-auto grid max-w-6xl gap-x-10 px-5 pb-16 pt-8 sm:px-8 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        {/* Mobile order: headline/roles, hero photo, terminal, intro.
+            Desktop (lg): terminal + headline + intro left, photo right. */}
+        <div className="fade-up lg:col-start-1 lg:row-start-2">
+          <p className="mono text-xs tracking-[0.22em] text-[var(--accent)] sm:text-sm">
+            {"// HELLO WORLD, I FRAME MOMENTS"}
+          </p>
+          <h1 className="mt-2 whitespace-nowrap text-[15vw] font-black leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+            MUZA<span className="outline-text">HID</span>
+            <span className="text-[var(--accent)]">.</span>
+          </h1>
+          <p className="mt-4 min-h-14 text-base font-semibold sm:min-h-7 sm:text-lg" aria-label="Professional event and corporate photographer, DIU CPC Core Committee member 2026 (Photographer), Skill Jobs Media Team Photographer, photo editor and color grader, 100+ programmes covered, portrait, couple and wedding photography">
+            <span className="text-[var(--accent)]">&gt;</span> {role}
+            <span className="cursor-blink ml-0.5 inline-block h-5 w-2 translate-y-1 bg-[var(--accent)]" aria-hidden="true" />
+          </p>
+          <p className="mono mt-1.5 max-w-xl text-[12px] leading-6 text-[var(--dim)]">
+            DIU CPC Core Committee member 2026 (Photographer) <span className="text-[var(--accent)]">|</span> Skill Jobs Media Team
+          </p>
+        </div>
+
+        <figure ref={tiltRef} className="hero-tilt fade-up relative mx-auto mt-7 w-full max-w-[520px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:self-center">
+          <span className="hero-blush" aria-hidden="true" />
+          <span className="absolute -left-2 -top-2 z-20 h-8 w-8 border-l-[3px] border-t-[3px] border-[var(--accent)]" aria-hidden="true" />
+          <span className="absolute -bottom-2 -right-2 z-20 h-8 w-8 border-b-[3px] border-r-[3px] border-[var(--accent)]" aria-hidden="true" />
+          <div className="hero-photo relative overflow-hidden rounded-2xl">
+            <img
+              src={heroImg}
+              alt="Muzahid holding his camera, the code print on his green t-shirt reflected in the lens"
+              className="hero-photo-img block h-auto w-full"
+              loading="eager"
+            />
+            <span className="hero-grade" aria-hidden="true" />
+            <span className="hero-vignette" aria-hidden="true" />
+            <figcaption className="hero-poster">
+              <span className="poster-eyebrow mono">{"// status: ready_to_capture"}</span>
+              <span className="poster-script">Muzahid is</span>
+              <span className="poster-display">
+                READY TO <span className="poster-capture">CAPTURE</span>
+                <span className="text-[var(--accent)]">.</span>
+              </span>
+              <span className="poster-sub mono">BOOKINGS OPEN · DIU, SAVAR, DHAKA</span>
+            </figcaption>
+          </div>
+          <span className="mono absolute right-3 top-3 z-20 rounded-full bg-[rgba(5,8,10,0.82)] px-3 py-1.5 text-[11px] backdrop-blur">
+            <span className="rec-dot text-[#f87171]">●</span> REC
+          </span>
+        </figure>
+
+        <div className="fade-up mt-9 lg:col-start-1 lg:row-start-1 lg:mb-7 lg:mt-0">
+          <div className="mono max-w-lg overflow-hidden rounded-2xl border border-[var(--border)] bg-[rgba(8,14,19,0.92)] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
             <div className="flex items-center gap-2 border-b border-[var(--border)] px-5 py-3.5 text-[12px] text-[var(--dim)]">
               <span className="h-3 w-3 rounded-full bg-[#f87171]" />
               <span className="h-3 w-3 rounded-full bg-[#fbbf24]" />
@@ -312,21 +359,9 @@ function Hero({ onBook, onWork }: { onBook: () => void; onWork: () => void }) {
               ))}
             </div>
           </div>
+        </div>
 
-          <p className="mono text-xs tracking-[0.22em] text-[var(--accent)] sm:text-sm">
-            {"// HELLO WORLD, I FRAME MOMENTS"}
-          </p>
-          <h1 className="mt-2 whitespace-nowrap text-[15vw] font-black leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-            MUZA<span className="outline-text">HID</span>
-            <span className="text-[var(--accent)]">.</span>
-          </h1>
-          <p className="mt-4 min-h-14 text-base font-semibold sm:min-h-7 sm:text-lg" aria-label="Professional event and corporate photographer, DIU CPC Core Committee member 2026 (Photographer), Skill Jobs Media Team Photographer, photo editor and color grader, 100+ programmes covered, portrait, couple and wedding photography">
-            <span className="text-[var(--accent)]">&gt;</span> {role}
-            <span className="cursor-blink ml-0.5 inline-block h-5 w-2 translate-y-1 bg-[var(--accent)]" aria-hidden="true" />
-          </p>
-          <p className="mono mt-1.5 max-w-xl text-[12px] leading-6 text-[var(--dim)]">
-            DIU CPC Core Committee member 2026 (Photographer) <span className="text-[var(--accent)]">|</span> Skill Jobs Media Team
-          </p>
+        <div className="fade-up lg:col-start-1 lg:row-start-3">
           <p className="mt-3 max-w-xl text-[15px] leading-7 text-[var(--dim)]">
             Professional coverage for corporate events, seminars and programmes —
             plus weddings, portraits and campus life, framed with passion
@@ -378,35 +413,8 @@ function Hero({ onBook, onWork }: { onBook: () => void; onWork: () => void }) {
               </div>
             ))}
           </dl>
+        
         </div>
-
-        <figure ref={tiltRef} className="hero-tilt fade-up relative mx-auto w-full max-w-[520px]">
-          <span className="hero-blush" aria-hidden="true" />
-          <span className="absolute -left-2 -top-2 z-20 h-8 w-8 border-l-[3px] border-t-[3px] border-[var(--accent)]" aria-hidden="true" />
-          <span className="absolute -bottom-2 -right-2 z-20 h-8 w-8 border-b-[3px] border-r-[3px] border-[var(--accent)]" aria-hidden="true" />
-          <div className="hero-photo relative overflow-hidden rounded-2xl">
-            <img
-              src={heroImg}
-              alt="Muzahid holding his camera, the code print on his green t-shirt reflected in the lens"
-              className="hero-photo-img block h-auto w-full"
-              loading="eager"
-            />
-            <span className="hero-grade" aria-hidden="true" />
-            <span className="hero-vignette" aria-hidden="true" />
-            <figcaption className="hero-poster">
-              <span className="poster-eyebrow mono">{"// status: ready_to_capture"}</span>
-              <span className="poster-script">Muzahid is</span>
-              <span className="poster-display">
-                READY TO <span className="poster-capture">CAPTURE</span>
-                <span className="text-[var(--accent)]">.</span>
-              </span>
-              <span className="poster-sub mono">BOOKINGS OPEN · DIU, SAVAR, DHAKA</span>
-            </figcaption>
-          </div>
-          <span className="mono absolute right-3 top-3 z-20 rounded-full bg-[rgba(5,8,10,0.82)] px-3 py-1.5 text-[11px] backdrop-blur">
-            <span className="rec-dot text-[#f87171]">●</span> REC
-          </span>
-        </figure>
       </div>
     </section>
   );
