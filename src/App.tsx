@@ -797,6 +797,7 @@ function Services({ onBook }: { onBook: () => void }) {
     { name: "Adobe Lightroom", tool: "lightroom" },
     { name: "Adobe Photoshop", tool: "photoshop" },
     { name: "Snapseed", tool: "snapseed" },
+    { name: "Picsart", tool: "picsart" },
   ];
   return (
     <section id="services" className="code-bg scroll-mt-24">
@@ -906,7 +907,7 @@ function About() {
     ["department", '"CSE — Batch 69"'],
     ["section", '"CSE 69_M (CR)"'],
     ["roles", '["DIU CPC Core Committee member 2026 (Photographer)", "Skill Jobs Media Team"]'],
-    ["editing", '"color grading & retouching — Lightroom, Photoshop, Snapseed"'],
+    ["editing", '"color grading & retouching — Lightroom, Photoshop, Snapseed, Picsart"'],
     ["camera", '"Canon EOS 250D"'],
     ["base", '"DIU, Savar, Dhaka"'],
   ];

@@ -96,7 +96,7 @@ export function BrandIcon({
 
 // Editing app logo marks (brand colors + letterforms) for the
 // Editing & Color Grading tools chips.
-export type EditingTool = "lightroom" | "photoshop" | "snapseed";
+export type EditingTool = "lightroom" | "photoshop" | "snapseed" | "picsart";
 
 export function ToolIcon({
   tool,
@@ -115,6 +115,24 @@ export function ToolIcon({
     "aria-hidden": true as const,
     focusable: false as const,
   };
+  if (tool === "picsart") {
+    return (
+      <svg {...common}>
+        <defs>
+          <linearGradient id="picsart-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#00C4CC" />
+            <stop offset="45%" stopColor="#7D2AE8" />
+            <stop offset="100%" stopColor="#FF6EC7" />
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="22" height="22" rx="5.5" fill="url(#picsart-grad)" />
+        <path
+          fill="#fff"
+          d="M8.2 19.2V4.8h4.9c3.1 0 5.4 2 5.4 4.9 0 2.9-2.3 4.9-5.4 4.9h-2.1v4.6H8.2Zm2.8-7.1h1.9c1.5 0 2.6-1 2.6-2.4s-1.1-2.4-2.6-2.4H11v4.8Z"
+        />
+      </svg>
+    );
+  }
   if (tool === "snapseed") {
     return (
       <svg {...common}>
