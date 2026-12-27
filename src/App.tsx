@@ -52,7 +52,7 @@ function sendBookingEmail(b: {
 }
 
 const MUST_WHATSAPP =
-  "Booking confirm korte WhatsApp message ta MUST send korte hobe — submit korar por WhatsApp khulbe, sekhane Send press na korle booking confirm hobe na. To confirm your booking, you must send the WhatsApp message.";
+  "To confirm your booking, you must send the WhatsApp message. After submitting, WhatsApp will open — please press Send, otherwise your booking will not be confirmed.";
 
 const SOCIALS: Array<{ platform: Platform; label: string; value: string; href: string }> = [
   { platform: "facebook", label: "Facebook", value: "facebook.com/muzahid905", href: FB_PROFILE },
@@ -1206,7 +1206,7 @@ function BookMe({
           {done ? (
             <div className="rounded-2xl border border-[var(--accent)] bg-[var(--surface)] p-7" role="status">
               <p className="mono text-sm text-[var(--accent)]">{"// request_sent ✓"}</p>
-              <h3 className="mt-2 text-2xl font-black">Dhonnobad, {name.split(" ")[0]}!</h3>
+              <h3 className="mt-2 text-2xl font-black">Thank you, {name.split(" ")[0]}!</h3>
               <p className="mt-2 leading-7 text-[var(--dim)]">
                 Your booking request for <strong className="text-[var(--text)]">{eventType}</strong>
                 {eventDate ? <> on <strong className="text-[var(--text)]">{eventDate}</strong></> : null} is
@@ -1214,7 +1214,7 @@ function BookMe({
                 Muzahid will reply to you at <strong className="text-[var(--text)]">{contact}</strong> soon.
               </p>
               <p role="alert" className="mt-4 rounded-lg border border-[#f59e0b] bg-[rgba(245,158,11,0.12)] px-4 py-3 font-semibold leading-7 text-[#fcd34d]">
-                ⚠ Last step — MUST: WhatsApp e message ta <strong>Send</strong> press korun. Send na korle booking confirm hobe na. To confirm your booking, you must send the WhatsApp message.
+                ⚠ Final step: To confirm your booking, you must send the WhatsApp message. Please press <strong>Send</strong> in WhatsApp — otherwise your booking will not be confirmed.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
