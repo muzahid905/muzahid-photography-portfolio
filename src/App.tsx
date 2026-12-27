@@ -214,7 +214,7 @@ function Nav() {
         style={{ transform: `scaleX(${progress})` }}
         aria-hidden="true"
       />
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 sm:px-8 py-3">
+      <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-3 px-5 sm:px-8 xl:px-12 py-3">
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -308,14 +308,14 @@ function Hero({ onBook, onWork }: { onBook: () => void; onWork: () => void }) {
         <p>{"}"}</p>
         <p><span className="text-[#f472b6]">return</span> moments;</p>
       </div>
-      <div className="mx-auto grid max-w-6xl gap-x-10 px-5 pb-16 pt-8 sm:px-8 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+      <div className="mx-auto grid max-w-[1480px] gap-x-10 xl:gap-x-16 px-5 pb-16 pt-8 sm:px-8 xl:px-12 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         {/* Mobile order: headline/roles, hero photo, terminal, intro.
             Desktop (lg): terminal + headline + intro left, photo right. */}
         <div className="fade-up lg:col-start-1 lg:row-start-2">
           <p className="mono text-xs tracking-[0.22em] text-[var(--accent)] sm:text-sm">
             {"// HELLO WORLD, I FRAME MOMENTS"}
           </p>
-          <h1 className="mt-2 whitespace-nowrap text-[15vw] font-black leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+          <h1 className="mt-2 whitespace-nowrap text-[15vw] font-black leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl xl:text-9xl">
             MUZA<span className="outline-text">HID</span>
             <span className="text-[var(--accent)]">.</span>
           </h1>
@@ -328,7 +328,7 @@ function Hero({ onBook, onWork }: { onBook: () => void; onWork: () => void }) {
           </p>
         </div>
 
-        <figure ref={tiltRef} className="hero-tilt fade-up relative mx-auto mt-7 w-full max-w-[520px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:self-center">
+        <figure ref={tiltRef} className="hero-tilt fade-up relative mx-auto mt-7 w-full max-w-[520px] xl:max-w-[640px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:self-center">
           <span className="hero-blush" aria-hidden="true" />
           <span className="absolute -left-2 -top-2 z-20 h-8 w-8 border-l-[3px] border-t-[3px] border-[var(--accent)]" aria-hidden="true" />
           <span className="absolute -bottom-2 -right-2 z-20 h-8 w-8 border-b-[3px] border-r-[3px] border-[var(--accent)]" aria-hidden="true" />
@@ -501,14 +501,25 @@ function Gallery({
   // so Muzahid's chosen sequence reads left-to-right at the top of the
   // gallery instead of running down one CSS column first.
   const [columnCount, setColumnCount] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches ? 3 : 2,
+    typeof window !== "undefined"
+      ? window.matchMedia("(min-width: 1280px)").matches
+        ? 4
+        : window.matchMedia("(min-width: 768px)").matches
+          ? 3
+          : 2
+      : 2,
   );
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const onChange = () => setColumnCount(mq.matches ? 3 : 2);
+    const mqMd = window.matchMedia("(min-width: 768px)");
+    const mqXl = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => setColumnCount(mqXl.matches ? 4 : mqMd.matches ? 3 : 2);
     onChange();
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    mqMd.addEventListener("change", onChange);
+    mqXl.addEventListener("change", onChange);
+    return () => {
+      mqMd.removeEventListener("change", onChange);
+      mqXl.removeEventListener("change", onChange);
+    };
   }, []);
   const columns = useMemo(() => {
     const cols: Array<Array<{ photo: Photo; index: number }>> = Array.from(
@@ -521,7 +532,7 @@ function Gallery({
     return cols;
   }, [visible, columnCount]);
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+    <section id="work" className="mx-auto max-w-[1480px] scroll-mt-24 px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
       <SectionHead
         code="// SELECTED_WORK"
         title="Latest Frames"
@@ -647,9 +658,9 @@ function Segments({
   ];
   return (
     <section className="border-y border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1480px] px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
         <SectionHead code="// SEGMENTS" title="What I Shoot" sub="Pick a segment to jump straight into those frames." />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {items.map((item, i) => (
             <Reveal key={item.cat} delay={i * 70}>
               <button
@@ -832,7 +843,7 @@ function Services({ onBook }: { onBook: () => void }) {
   ];
   return (
     <section id="services" className="code-bg scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-[1480px] px-5 py-12 sm:px-8 xl:px-12 sm:py-16">
         <SectionHead
           code="// EDITING_&_COLOR_GRADING"
           title="I Don't Just Shoot. I Edit Too."
@@ -943,11 +954,11 @@ function About() {
     ["base", '"DIU, Savar, Dhaka"'],
   ];
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+    <section id="about" className="mx-auto max-w-[1480px] scroll-mt-24 px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
       <SectionHead code="// ABOUT_ME" title="Behind the Lens" />
       <div className="grid items-start gap-8 lg:grid-cols-2">
         <Reveal className="relative">
-          <div className="relative mx-auto w-full max-w-[430px]">
+          <div className="relative mx-auto w-full max-w-[430px] xl:max-w-[500px]">
             <div className="hero-blush about-blush" aria-hidden="true" />
             <div className="about-photo hero-photo relative overflow-hidden rounded-2xl">
               <img
@@ -1010,7 +1021,7 @@ function About() {
 function Experience() {
   return (
     <section id="experience" className="border-y border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1480px] scroll-mt-24 px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
         <SectionHead
           code="// EXPERIENCE"
           title="Where I Shoot"
@@ -1122,7 +1133,7 @@ function Gear() {
     },
   ];
   return (
-    <section id="gear" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+    <section id="gear" className="mx-auto max-w-[1480px] scroll-mt-24 px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
       <SectionHead
         code="// MY_GEAR"
         title="Inside the Camera Bag"
@@ -1196,7 +1207,7 @@ function BookMe({
 
   return (
     <section id="book" className="code-bg scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1480px] px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
         <SectionHead
           code="// BOOK_ME"
           title="Book a Shoot"
@@ -1400,9 +1411,9 @@ function Contact() {
     }
   };
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+    <section id="contact" className="mx-auto max-w-[1480px] scroll-mt-24 px-5 py-16 sm:px-8 xl:px-12 sm:py-20">
       <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <Reveal className="relative mx-auto w-full max-w-sm">
+        <Reveal className="relative mx-auto w-full max-w-sm xl:max-w-md">
         <figure className="relative">
           <img
             src={contactImg}
@@ -1476,7 +1487,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="border-t border-[var(--border)] pb-safe">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-24 pt-8">
+      <div className="mx-auto max-w-[1480px] px-5 sm:px-8 xl:px-12 pb-24 pt-8">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div>
             <p className="text-lg font-black">
