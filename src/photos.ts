@@ -58,7 +58,7 @@ export type Category = "Portrait" | "Wedding" | "Event/Seminar" | "Campus Life" 
 export interface Photo { id: string; src: string; category: Category; title: string; w: number; h: number }
 export const PHOTOS: Photo[] = [
   { id: "w-bride-closeup", src: imgw_bride_closeup, category: "Wedding", title: "The Bride", w: 1280, h: 720 },
-  { id: "e-nuri-sir", src: imge_nuri_sir, category: "Event/Seminar", title: "Nuri Sir, Head of Department", w: 1280, h: 829 },
+  { id: "e-nuri-sir", src: imge_nuri_sir, category: "Event/Seminar", title: "Nuri Sir, Head of CSE Department", w: 1280, h: 829 },
   { id: "c-convocation", src: imgc_convocation, category: "Campus Life", title: "Caps in the Air", w: 2048, h: 1248 },
   { id: "e-agile-audience", src: imge_agile_audience, category: "Event/Seminar", title: "Workshop Audience", w: 1280, h: 769 },
   { id: "s-kashful-sun", src: imgs_kashful_sun, category: "Street/Life", title: "Kashful Sunset", w: 1280, h: 853 },

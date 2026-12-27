@@ -560,7 +560,7 @@ function Gallery({
               const wide = photo.w > photo.h;
               const xwide = photo.w / photo.h >= 1.7;
               // Long titles on wide (short) cards wrap to two lines and
-              // cover the photo (e.g. "Nuri Sir, Head of Department"), so
+              // cover the photo (e.g. "Nuri Sir, Head of CSE Department"), so
               // they get an even more compact caption: smaller type,
               // tighter gradient, photo stays highlighted.
               const longTitle = wide && !xwide && photo.title.length >= 19;
