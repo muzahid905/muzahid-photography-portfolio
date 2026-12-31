@@ -22,6 +22,7 @@ import imgw_kabin_hands from "./assets/photos/w-kabin-hands.jpg";
 import imgw_mehndi_bride from "./assets/photos/w-mehndi-bride.jpg";
 import imge_hacker_mindset from "./assets/photos/e-hacker-mindset.jpg";
 import imge_nuri_sir from "./assets/photos/e-nuri-sir.jpg";
+import imge_palestine_ambassador from "./assets/photos/e-palestine-ambassador.jpg";
 import imge_agile_gift from "./assets/photos/e-agile-gift.jpg";
 import imge_agile_audience from "./assets/photos/e-agile-audience.jpg";
 import imge_agile_closeup from "./assets/photos/e-agile-closeup.jpg";
@@ -52,6 +53,7 @@ import skillJobsLogo from "./assets/logos/skilljobs-logo.webp";
 export type Category = "Portrait" | "Wedding" | "Event/Seminar" | "Campus Life" | "Street/Life";
 export interface Photo { id: string; src: string; category: Category; title: string; w: number; h: number }
 export const PHOTOS: Photo[] = [
+  { id: "e-palestine-ambassador", src: imge_palestine_ambassador, category: "Event/Seminar", title: "Ambassador of Palestine at Daffodil International MUN'26", w: 1600, h: 1067 },
   { id: "w-bride-closeup", src: imgw_bride_closeup, category: "Wedding", title: "The Bride", w: 1280, h: 720 },
   { id: "e-nuri-sir", src: imge_nuri_sir, category: "Event/Seminar", title: "Nuri Sir, Head of CSE Department", w: 1280, h: 829 },
   { id: "c-convocation", src: imgc_convocation, category: "Campus Life", title: "Caps in the Air", w: 2048, h: 1248 },
