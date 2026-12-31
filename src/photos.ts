@@ -1,4 +1,5 @@
 // Muzahid's real photos. Order: Muzahid's favourite frames first (2026-12-27) — The Bride, Nuri Sir, then the new convocation cap-toss at #3 per his request — then the rest in their previous relative order.
+import imgp_red_saree_smile from "./assets/photos/p-red-saree-smile.jpg";
 import imgp_angry_girl from "./assets/photos/p-angry-girl.jpg";
 import imgp_green_saree_veil from "./assets/photos/p-green-saree-veil.jpg";
 import imgp_couple_maroon from "./assets/photos/p-couple-maroon.jpg";
@@ -55,6 +56,7 @@ export interface Photo { id: string; src: string; category: Category; title: str
 export const PHOTOS: Photo[] = [
   { id: "e-palestine-ambassador", src: imge_palestine_ambassador, category: "Event/Seminar", title: "Palestine Ambassador", w: 1600, h: 1067 },
   { id: "w-bride-closeup", src: imgw_bride_closeup, category: "Wedding", title: "The Bride", w: 1280, h: 720 },
+  { id: "p-red-saree-smile", src: imgp_red_saree_smile, category: "Portrait", title: "Red Saree Smile", w: 853, h: 1280 },
   { id: "e-nuri-sir", src: imge_nuri_sir, category: "Event/Seminar", title: "Nuri Sir, Head of CSE Department", w: 1280, h: 829 },
   { id: "c-convocation", src: imgc_convocation, category: "Campus Life", title: "Caps in the Air", w: 2048, h: 1248 },
   { id: "e-agile-audience", src: imge_agile_audience, category: "Event/Seminar", title: "Workshop Audience", w: 1280, h: 769 },
