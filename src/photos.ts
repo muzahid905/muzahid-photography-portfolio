@@ -42,6 +42,9 @@ import imgs_kashful_sun from "./assets/photos/s-kashful-sun.jpg";
 import imgs_moon from "./assets/photos/s-moon.jpg";
 import imgs_white_cat from "./assets/photos/s-white-cat.jpg";
 import imgs_boat_tree from "./assets/photos/s-boat-tree.jpg";
+import imge_mun_ambassador_crest from "./assets/photos/e-mun-ambassador-crest.jpg";
+import imge_mun_ambassador_lineup from "./assets/photos/e-mun-ambassador-lineup.jpg";
+import imge_mun_ambassador_seated from "./assets/photos/e-mun-ambassador-seated.jpg";
 import heroImg from "./assets/photos/hero.jpg";
 import aboutImg from "./assets/photos/about-gimbal.jpg";
 import contactImg from "./assets/photos/contact-camera.jpg";
@@ -62,6 +65,9 @@ export const PHOTOS: Photo[] = [
   { id: "e-mega-group", src: imge_mega_group, category: "Event/Seminar", title: "The Whole Family", w: 1280, h: 571 },
   { id: "e-speaker-laptop", src: imge_speaker_laptop, category: "Event/Seminar", title: "Keynote Portrait", w: 1280, h: 881 },
   { id: "p-mustard-kid", src: imgp_mustard_kid, category: "Portrait", title: "Mustard Field Joy", w: 853, h: 1280 },
+  { id: "e-mun-ambassador-crest", src: imge_mun_ambassador_crest, category: "Event/Seminar", title: "Palestinian Ambassador at Daffodil International MUN'26", w: 1600, h: 846 },
+  { id: "e-mun-ambassador-lineup", src: imge_mun_ambassador_lineup, category: "Event/Seminar", title: "MUN'26 Opening Ceremony with the Palestinian Ambassador", w: 1600, h: 1067 },
+  { id: "e-mun-ambassador-seated", src: imge_mun_ambassador_seated, category: "Event/Seminar", title: "Chief Guest at Daffodil International MUN'26", w: 1600, h: 1067 },
   { id: "e-seminar-speaker", src: imge_seminar_speaker, category: "Event/Seminar", title: "Seminar Session", w: 1280, h: 853 },
   { id: "e-hacker-mindset", src: imge_hacker_mindset, category: "Event/Seminar", title: "Hacker Mindset Seminar", w: 1280, h: 853 },
   { id: "e-agile-gift", src: imge_agile_gift, category: "Event/Seminar", title: "Token of Appreciation", w: 1280, h: 832 },
